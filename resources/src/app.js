@@ -567,6 +567,8 @@ class App {
             this.modules.canvas.fitToScreen();
         });
 
+        document.addEventListener('contextmenu', (e) => e.preventDefault());
+
         document.addEventListener('keydown', (e) => {
             if ((e.ctrlKey || e.metaKey) && e.key === 's') {
                 e.preventDefault();
