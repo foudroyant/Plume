@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plume - G�n�rateur de Citations Visuelles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'plume-dark': '#1a1a2e',
+                        'plume-panel': '#16213e',
+                        'plume-accent': '#0f3460',
+                        'plume-light': '#e94560',
+                        'plume-text': '#f0f0f0',
+                        'plume-muted': '#a0a0a0'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <meta name="description" content="Plume - Générateur de citations visuelles pour réseaux sociaux. Créé par Stéphane Bamby (Bambyno).">
+    <meta name="author" content="Stéphane Bamby - Bambyno">
+    <meta name="application-name" content="Plume">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app" class="flex flex-col h-screen w-screen bg-plume-dark text-plume-text overflow-hidden select-none">
+        <!-- Top Bar -->
+        <header id="top-bar" class="h-14 flex items-center justify-between px-5 bg-plume-panel border-b border-plume-accent/30 shrink-0 z-20">
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-plume-light">
+                        <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L18 13z"/>
+                        <path d="M2 2l7.586 7.586"/>
+                    </svg>
+                    <h1 class="text-lg font-bold tracking-wide">Plume</h1>
+                </div>
+                <div class="h-5 w-px bg-plume-accent/40"></div>
+                <nav class="flex gap-1">
+                    <button id="btn-new" class="px-3 py-1.5 text-xs font-medium text-plume-muted hover:text-plume-text hover:bg-plume-accent/20 rounded-md transition-colors">Nouveau</button>
+                    <button id="btn-open" class="px-3 py-1.5 text-xs font-medium text-plume-muted hover:text-plume-text hover:bg-plume-accent/20 rounded-md transition-colors">Ouvrir</button>
+                    <button id="btn-save" class="px-3 py-1.5 text-xs font-medium text-plume-muted hover:text-plume-text hover:bg-plume-accent/20 rounded-md transition-colors">Sauvegarder</button>
+                </nav>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="btn-about" class="px-2 py-1.5 text-xs font-medium text-plume-muted hover:text-plume-text hover:bg-plume-accent/20 rounded-md transition-colors" title="À propos">ⓘ</button>
+                <div class="h-5 w-px bg-plume-accent/30"></div>
+                <button id="btn-export" class="px-4 py-1.5 text-xs font-semibold bg-plume-light text-white rounded-md hover:bg-plume-light/90 transition-colors shadow-lg shadow-plume-light/20">Exporter</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="flex flex-1 overflow-hidden">
+            <!-- Left Sidebar -->
+            <aside id="sidebar-left" class="w-56 bg-plume-panel border-r border-plume-accent/30 flex flex-col shrink-0">
+                <div class="h-10 flex items-center px-4 border-b border-plume-accent/20">
+                    <span class="text-[11px] font-semibold text-plume-muted uppercase tracking-wider">Outils</span>
+                </div>
+                <nav id="tools-nav" class="flex flex-col p-2 gap-0.5 flex-1">
+                    <button data-tool="quote" class="tool-btn flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-plume-muted hover:text-plume-text hover:bg-plume-accent/20 transition-colors">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 17H3l3-7h6l-3 7z"/><path d="M21 17h-8l3-7h6l-3 7z"/></svg>
+                        Citation
+                    </button>
+                    <button data-tool="background" class="tool-btn flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-plume-muted hover:text-plume-text hover:bg-plume-accent/20 transition-colors">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                        Arri�re-plan
+                    </button>
+                    <button data-tool="typography" class="tool-btn flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-plume-muted hover:text-plume-text hover:bg-plume-accent/20 transition-colors">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                        Typographie
+                    </button>
+                    <button data-tool="effects" class="tool-btn flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-plume-muted hover:text-plume-text hover:bg-plume-accent/20 transition-colors">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                        Effets
+                    </button>
+                    <button data-tool="watermark" class="tool-btn flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-plume-muted hover:text-plume-text hover:bg-plume-accent/20 transition-colors">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        Filigrane
+                    </button>
+                </nav>
+                <div class="p-3 border-t border-plume-accent/20">
+                    <div class="text-[10px] text-plume-muted">Bambyno &bull; v1.0.0</div>
+                </div>
+            </aside>
+
+            <!-- Center Canvas -->
+            <main id="canvas-container" class="flex-1 bg-[#0f0f23] relative flex items-center justify-center overflow-hidden">
+                <div id="canvas-wrapper" class="relative" style="transform-origin: center;">
+                    <div id="canvas" class="relative bg-white shadow-2xl overflow-hidden" style="width: 600px; height: 600px;">
+                        <div id="canvas-bg" class="absolute inset-0"></div>
+                        <div id="canvas-bg-overlay" class="absolute inset-0" style="display:none"></div>
+                        <div id="canvas-elements" class="absolute inset-0"></div>
+                    </div>
+                </div>
+                <div class="absolute bottom-4 right-4 flex items-center gap-2 bg-plume-panel/80 backdrop-blur-sm px-3 py-1.5 rounded-full border border-plume-accent/20">
+                    <span id="zoom-label" class="text-xs text-plume-muted w-8 text-right">100%</span>
+                    <input id="zoom-slider" type="range" min="25" max="200" value="100" class="w-20 h-1 accent-plume-light cursor-pointer">
+                </div>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside id="sidebar-right" class="w-72 bg-plume-panel border-l border-plume-accent/30 flex flex-col shrink-0">
+                <div class="h-10 flex items-center justify-between px-4 border-b border-plume-accent/20">
+                    <span id="panel-title" class="text-[11px] font-semibold text-plume-muted uppercase tracking-wider">Proprietes</span>
+                    <span id="active-tool-label" class="text-[11px] text-plume-light font-medium">Citation</span>
+                </div>
+                <div id="properties-content" class="flex-1 p-4 overflow-y-auto">
+                    <div id="no-selection-msg" class="flex flex-col items-center justify-center h-full text-plume-muted text-center">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mb-3 opacity-50">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <line x1="9" y1="9" x2="15" y2="15"/>
+                            <line x1="15" y1="9" x2="9" y2="15"/>
+                        </svg>
+                        <p class="text-sm leading-relaxed px-2">Selectionnez un element ou un outil pour modifier ses proprietes.</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Status Bar -->
+        <footer id="status-bar" class="h-7 flex items-center justify-between px-4 bg-plume-panel border-t border-plume-accent/30 text-[11px] text-plume-muted shrink-0">
+            <div class="flex items-center gap-3">
+                <span id="status-message">Prêt</span>
+                <span class="text-plume-accent/40">|</span>
+                <span class="text-[10px]">Bambyno &copy; 2026</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <select id="resolution-selector" class="bg-plume-dark border border-plume-accent/30 rounded text-[11px] text-plume-muted px-2 py-0.5 focus:border-plume-light focus:outline-none cursor-pointer">
+                    <option value="1080,1080">1080 x 1080 (Carré)</option>
+                    <option value="1080,1350">1080 x 1350 (Portrait)</option>
+                    <option value="1920,1080">1920 x 1080 (Paysage HD)</option>
+                    <option value="1000,1500">1000 x 1500 (Pinterest)</option>
+                    <option value="1200,675">1200 x 675 (Twitter)</option>
+                    <option value="2480,3508">2480 x 3508 (A4)</option>
+                    <option value="custom">Personnalisé</option>
+                </select>
+                <div id="custom-resolution" class="hidden flex items-center gap-1">
+                    <input type="number" id="custom-width" value="600" min="100" max="10000" class="w-14 bg-plume-dark border border-plume-accent/30 rounded text-[11px] text-plume-muted px-1 py-0.5 text-center focus:border-plume-light focus:outline-none">
+                    <span class="text-[11px] text-plume-muted">x</span>
+                    <input type="number" id="custom-height" value="600" min="100" max="10000" class="w-14 bg-plume-dark border border-plume-accent/30 rounded text-[11px] text-plume-muted px-1 py-0.5 text-center focus:border-plume-light focus:outline-none">
+                    <span class="text-[11px] text-plume-muted">px</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="/js/neutralino.js"></script>
+    <script type="module" src="/src/app.js"></script>
+</body>
+</html>
